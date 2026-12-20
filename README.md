@@ -1,25 +1,29 @@
 # 에듀집 교육용 웹앱 마인드맵
 
-에듀집 학습지원 소프트웨어 원본 CSV의 기능 설명을 검토하여 교과·주제별 교육용 웹앱을 탐색하는 인터랙티브 마인드맵입니다.
+제공된 에듀집 로데이터에서 기능 설명이 있는 사례를 교과별·주제별로 분류한 인터랙티브 마인드맵입니다.
 
-## 이용
-- [GitHub Pages 사이트](https://ryukoyat-cmyk.github.io/eduzip-mindmap/)
-- [소스 코드](https://github.com/ryukoyat-cmyk/eduzip-mindmap)
-- 향후 연결 경로: `https://재윤.kr/eduzip` (별도 경로 라우팅 필요)
+## 접속 주소
+- **사용자 지정 경로**: https://재윤.kr/eduzip (Cloudflare Worker 경로 라우팅 설정됨)
+- **GitHub Pages**: https://ryukoyat-cmyk.github.io/eduzip-mindmap/ (**저장소 설정에서 Pages 활성화 필요**)
+- **저장소**: https://github.com/ryukoyat-cmyk/eduzip-mindmap
 
-## 기능
-- 데스크톱/가로 화면: 왼쪽에서 오른쪽으로 확장
-- 모바일/세로 화면: 위에서 아래로 확장
-- 노드 클릭, 드래그, 휠 확대·축소, 검색
-- 최종 노드에 핵심 설명과 원문 바로가기
-- 복수 교과에 적용 가능한 서비스는 해당 교과에 각각 표시
-- 설명이 없는 항목 제외
-- Noto Sans KR 서체와 파란색 노드 디자인
+## GitHub Pages 최초 활성화 (저장소 소유자 1회 설정)
+1. 저장소 **Settings → Pages**를 엽니다.
+2. **Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
+3. **Actions** 탭에서 `Deploy Eduzip mindmap to GitHub Pages` 워크플로를 다시 실행합니다.
+4. 워크플로가 성공하면 GitHub Pages 주소가 활성화되고, 커밋 시 자동으로 업데이트됩니다.
 
-## 배포
-`index.html`을 저장소 최상위에 보관하는 단일 페이지 정적 웹사이트입니다.
-`main` 브랜치에 변경을 올리면 GitHub Actions를 통해 GitHub Pages로 배포합니다.
+현재 GitHub 앱 권한으로는 Pages 최초 활성화를 할 수 없습니다. 따라서 최초 활성화 이전에는 워크플로가 실패하며, 위 절차가 필요합니다.
 
-## 자료 출처 및 유의사항
-사용자가 제공한 에듀집 로데이터 CSV를 재분류·요약하였습니다.
-서비스 운영 상태, URL 연결 상태 및 교과 활용 가능성은 원문과 별도로 확인해야 합니다.
+## 구현
+- 단일 정적 HTML 파일 (`index.html`), Noto Sans KR 인라인 폰트
+- 데스크톱·가로 화면 좌→우 전개 / 세로 화면 상→하 전개
+- 노드 클릭·접기·펼치기, 드래그 이동, 확대·축소 및 검색
+- 중복 교과 앱은 각각 표시하고 설명이 없는 항목 제외
+- 하단 원문 링크 및 핵심 설명
+
+## /eduzip 경로 구조
+DNS에는 경로(`/eduzip`)를 지정할 수 없습니다. 기존 `재윤.kr`의 Cloudflare Worker를 유지하면서 해당 경로에 **별도 Cloudflare Worker Route**를 구성했습니다. Pages 활성화 이전에는 해당 Worker가 저장소의 `main/index.html` 원본을 임시로 가져올 수 있도록 구성되어 있습니다. GitHub Pages가 활성화되면 Pages 배포본이 우선됩니다.
+
+## 유의사항
+원본 CSV를 재구성한 교육용 탐색 서비스입니다. 외부 서비스의 현재 운영 여부는 보장되지 않습니다.
